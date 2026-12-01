@@ -8,7 +8,7 @@ public enum SilhouetteColorPreset
     Original,
     Cyan,
     Gold,
-    White
+    White // Retained only for loading beta.5 settings; white tint is not a brightening shader.
 }
 
 public sealed class ArchotechEyeDetectionSettings : ModSettings
@@ -16,6 +16,8 @@ public sealed class ArchotechEyeDetectionSettings : ModSettings
     public const float DefaultSilhouetteOpacity = 0.3f;
     public const float MinimumSilhouetteOpacity = 0.15f;
     public const float MaximumSilhouetteOpacity = 0.8f;
+    internal static readonly SilhouetteColorPreset[] AvailableColors =
+        { SilhouetteColorPreset.Original, SilhouetteColorPreset.Cyan, SilhouetteColorPreset.Gold };
 
     public bool DetectAlphaStalking = true;
     private float silhouetteOpacity = DefaultSilhouetteOpacity;
@@ -31,7 +33,7 @@ public sealed class ArchotechEyeDetectionSettings : ModSettings
     public SilhouetteColorPreset SilhouetteColor
     {
         get => silhouetteColor;
-        set => silhouetteColor = value >= SilhouetteColorPreset.Original && value <= SilhouetteColorPreset.White
+        set => silhouetteColor = value >= SilhouetteColorPreset.Original && value <= SilhouetteColorPreset.Gold
             ? value : SilhouetteColorPreset.Original;
     }
 

@@ -16,7 +16,9 @@
     <OutputPath Condition="'$(RimWorldVersion)' == '1.7'">..\1.7\Assemblies\</OutputPath>
     <OutputPath Condition="'$(RimWorldVersion)' == '1.6'">..\Assemblies\</OutputPath>
     <AssemblyName>ArchotechEye_InvisibilityDetection</AssemblyName>
-    <Version>1.1.0-beta.5</Version>
+    <Version>1.1.0-beta.6</Version>
+    <Deterministic>true</Deterministic>
+    <PathMap>$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)/..'))=/_/ArchotechEye</PathMap>
     <RootNamespace>ArchotechEye_InvisibilityDetection</RootNamespace>
     <GenerateDependencyFile>false</GenerateDependencyFile>
   </PropertyGroup>

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <LanguageData>
   <ArchotechEyeInvisibilityDetection_RevenantRevealed>초월공학 눈이 숨어 있던 망령을 포착했습니다.</ArchotechEyeInvisibilityDetection_RevenantRevealed>
-  <ArchotechEyeInvisibilityDetection_SightstealerRevealed>초월공학 눈이 망령의 모습을 포착했습니다.</ArchotechEyeInvisibilityDetection_SightstealerRevealed>
   <ArchotechEyeInvisibilityDetection_Diagnostics_Title>초월공학 눈: 투명화 호환성 진단</ArchotechEyeInvisibilityDetection_Diagnostics_Title>
   <ArchotechEyeInvisibilityDetection_Diagnostics_ReadOnly>개발자용 수동 진단입니다. 투명 상태, 발견 이벤트, 공격 규칙, 감지 캐시를 변경하지 않습니다.</ArchotechEyeInvisibilityDetection_Diagnostics_ReadOnly>
   <ArchotechEyeInvisibilityDetection_Diagnostics_Target>폰 ID | DefName | 클래스 [어셈블리] | 모드 [패키지 ID]</ArchotechEyeInvisibilityDetection_Diagnostics_Target>
@@ -26,7 +25,7 @@
   <ArchotechEyeInvisibilityDetection_Diagnostics_PawnComps>폰의 ThingComp 종류 (메타데이터만 확인, 별도 속성 실행 안 함)</ArchotechEyeInvisibilityDetection_Diagnostics_PawnComps>
   <ArchotechEyeInvisibilityDetection_Diagnostics_Observers>이 맵의 초월공학 눈 관찰자</ArchotechEyeInvisibilityDetection_Diagnostics_Observers>
   <ArchotechEyeInvisibilityDetection_Diagnostics_HasEye>초월공학 눈 보유</ArchotechEyeInvisibilityDetection_Diagnostics_HasEye>
-  <ArchotechEyeInvisibilityDetection_Diagnostics_PlayerControlled>플레이어가 제어하는 식민지인 (실루엣 표시에 기여)</ArchotechEyeInvisibilityDetection_Diagnostics_PlayerControlled>
+  <ArchotechEyeInvisibilityDetection_Diagnostics_PlayerControlled>플레이어가 제어하는 식민지인 또는 변이체 (실루엣 표시에 기여)</ArchotechEyeInvisibilityDetection_Diagnostics_PlayerControlled>
   <ArchotechEyeInvisibilityDetection_Diagnostics_Distance>현재 거리 (칸)</ArchotechEyeInvisibilityDetection_Diagnostics_Distance>
   <ArchotechEyeInvisibilityDetection_Diagnostics_LineOfSight>현재 시선 연결</ArchotechEyeInvisibilityDetection_Diagnostics_LineOfSight>
   <ArchotechEyeInvisibilityDetection_Diagnostics_Cached>이 관찰자의 감지 캐시</ArchotechEyeInvisibilityDetection_Diagnostics_Cached>
@@ -39,6 +38,7 @@
   <ArchotechEyeInvisibilityDetection_Diagnostics_WriteLog>보고서를 로그에 기록</ArchotechEyeInvisibilityDetection_Diagnostics_WriteLog>
   <ArchotechEyeInvisibilityDetection_Diagnostics_ShowHiddenPawns>개발자 설정: 숨은 폰 표시</ArchotechEyeInvisibilityDetection_Diagnostics_ShowHiddenPawns>
   <ArchotechEyeInvisibilityDetection_Diagnostics_AliveAndSpawned>생존 및 맵 생성 상태</ArchotechEyeInvisibilityDetection_Diagnostics_AliveAndSpawned>
+  <ArchotechEyeInvisibilityDetection_Diagnostics_ActiveWatcher>깨어 있고 쓰러지지 않음 (감지 가능한 상태)</ArchotechEyeInvisibilityDetection_Diagnostics_ActiveWatcher>
   <ArchotechEyeInvisibilityDetection_SettingsTitle>초월공학 눈 - 투명 존재 감지</ArchotechEyeInvisibilityDetection_SettingsTitle>
   <ArchotechEyeInvisibilityDetection_SilhouetteHeading>실루엣 가독성</ArchotechEyeInvisibilityDetection_SilhouetteHeading>
   <ArchotechEyeInvisibilityDetection_SilhouetteOpacity>실루엣 진하기: {0}%</ArchotechEyeInvisibilityDetection_SilhouetteOpacity>
@@ -47,10 +47,9 @@
   <ArchotechEyeInvisibilityDetection_SilhouetteColor_Original>원래 색상</ArchotechEyeInvisibilityDetection_SilhouetteColor_Original>
   <ArchotechEyeInvisibilityDetection_SilhouetteColor_Cyan>청록색</ArchotechEyeInvisibilityDetection_SilhouetteColor_Cyan>
   <ArchotechEyeInvisibilityDetection_SilhouetteColor_Gold>금색</ArchotechEyeInvisibilityDetection_SilhouetteColor_Gold>
-  <ArchotechEyeInvisibilityDetection_SilhouetteColor_White>밝은 흰색</ArchotechEyeInvisibilityDetection_SilhouetteColor_White>
   <ArchotechEyeInvisibilityDetection_SilhouetteReadable>잘 보이게 설정 (진하기 60% · 청록색)</ArchotechEyeInvisibilityDetection_SilhouetteReadable>
   <ArchotechEyeInvisibilityDetection_SilhouetteReset>표시 기본값으로 복원 (진하기 30% · 원래 색상)</ArchotechEyeInvisibilityDetection_SilhouetteReset>
-  <ArchotechEyeInvisibilityDetection_SilhouetteNote>현재 감지된 대상의 실루엣에만 다음 그리기부터 적용됩니다. 초상화, 감지 범위, 시선 조건, 공격 판정은 바뀌지 않습니다. 강조 색상은 외형의 색감에 따라 다르게 보일 수 있습니다.</ArchotechEyeInvisibilityDetection_SilhouetteNote>
+  <ArchotechEyeInvisibilityDetection_SilhouetteNote>감지된 대상의 실루엣에만 다음 그리기부터 적용됩니다. 초상화와 공격 판정은 바뀌지 않습니다. 색상은 원래 외형에 색조를 더하며 어두운 텍스처를 밝게 만들지는 않습니다. 더 선명한 표시가 필요하면 진하기를 높여 주세요.</ArchotechEyeInvisibilityDetection_SilhouetteNote>
   <ArchotechEyeInvisibilityDetection_DetectAlphaStalking>Alpha Animals의 잠복 위장 감지</ArchotechEyeInvisibilityDetection_DetectAlphaStalking>
   <ArchotechEyeInvisibilityDetection_DetectAlphaStalkingTip>Alpha Animals의 실제 잠복 헤디프와 그래픽 처리를 연결하는 선택 기능입니다. 지원되는 Alpha Animals가 있으면 기본으로 켜집니다. 위장 상태를 해제하거나 표적 정보를 공유하지 않으며, 동물의 기존 공격 대상 판정도 바꾸지 않습니다.</ArchotechEyeInvisibilityDetection_DetectAlphaStalkingTip>
   <ArchotechEyeInvisibilityDetection_AlphaUnavailable>Alpha Animals 잠복 연동을 사용할 수 없습니다. 모드가 로드되지 않았거나 지원되지 않는 그래픽 API입니다.</ArchotechEyeInvisibilityDetection_AlphaUnavailable>

@@ -1,4 +1,47 @@
-Archotech Eye - Invisibility Detection 1.1.0-beta.5
+Archotech Eye - Invisibility Detection 1.1.0-beta.6
+Validated against RimWorld 1.7.5021 rev1365, 2026-12-01.
+
+- Verified the supplied beta.5 review against the actual installed game
+  assembly instead of treating every concern as a reproduced defect.
+- Observers must be alive, spawned, awake and not downed. Controlled
+  colony mutants (including ghouls) can contribute to player silhouettes.
+  Sight capacity does not gate or scale the fixed 36-tile detection range.
+- Invalid observer states prune existing detections on a game tick without
+  doing distance/LoS checks. Full discovery still runs every 60 game ticks.
+- Initial map finalization restores the cache while paused, without alerts.
+- Native draws that are no longer invisible keep their normal appearance.
+  Removing Alpha stalking invalidates its cached graphics branch immediately
+  without adding hediff scans or LoS work to rendering. Already-visible
+  allied invisibility no longer receives this mod's color override.
+- Replaced broad Pawn.Tick/TickInterval scopes with explicit combat query,
+  AI decision, right-click action and attack-maintenance scopes. Combat
+  callback wrappers preserve lazy execution and exception restoration.
+- Player visibility queries isolate the caller's combat observer. On this
+  game build, the review's asserted nested native visibility call does not
+  exist; see REVIEW_VALIDATION.txt for accepted and rejected findings.
+- Component lookup uses a weak-key map registry rather than linear scans
+  from every world draw. Map removal clears snapshots and registration.
+- Removed the redundant White menu option; beta.5 White settings migrate
+  to original colors while keeping opacity. Cyan/gold are explicitly tints,
+  not brightening shaders. No outline, glow or new material was introduced.
+- Revenant messages have a per-target 1200-game-tick cooldown. Removed the
+  unused, incorrectly translated sightstealer message key.
+- Guarded dynamic patch targets with declared-method lookup/null filtering,
+  and use explicit-assembly Harmony registration. Diagnostics include
+  eligible observer state and native/Alpha rendering patch owners.
+- Deterministic PathMap removes local user paths from DLL/PDB debug data.
+  Runtime distributions omit developer source/tests; source snapshots retain
+  them separately. No game, Harmony or optional-mod binaries are distributed.
+- Both 1.6 and 1.7 builds pass. The regression matrix uses the installed
+  1.7 engine with both versions of the real Alpha Animals DLL or no Alpha.
+  Each DLL passed 292 assertions with Alpha Animals and 248 without it.
+  Actual 1.6 gameplay, full right-click UI/jobs and final shader appearance
+  still require playtesting. NuGet security advisories were not audited in
+  the restricted offline validation environment.
+- Steam uploads require an explicit request for each release. Development
+  and GitHub updates never trigger automatic Steam publication.
+
+Previous release: 1.1.0-beta.5
 Validated against the installed RimWorld 1.7 runtime, 2026-10-20.
 
 - Added silhouette readability controls to the ordinary mod settings:

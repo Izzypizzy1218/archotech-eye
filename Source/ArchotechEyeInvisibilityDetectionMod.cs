@@ -15,7 +15,7 @@ public sealed class ArchotechEyeInvisibilityDetectionMod : Mod
     {
         Settings = content == null ? new ArchotechEyeDetectionSettings() : GetSettings<ArchotechEyeDetectionSettings>();
         Harmony harmony = new Harmony(HarmonyId);
-        harmony.PatchAll();
+        harmony.PatchAll(typeof(ArchotechEyeInvisibilityDetectionMod).Assembly);
         AlphaAnimalsCompatibility.TryInstall(harmony);
     }
 
@@ -35,7 +35,7 @@ public sealed class ArchotechEyeInvisibilityDetectionMod : Mod
             ("ArchotechEyeInvisibilityDetection_SilhouetteColor_" + Settings.SilhouetteColor).Translate())))
         {
             List<FloatMenuOption> options = new List<FloatMenuOption>();
-            foreach (SilhouetteColorPreset preset in Enum.GetValues(typeof(SilhouetteColorPreset)))
+            foreach (SilhouetteColorPreset preset in ArchotechEyeDetectionSettings.AvailableColors)
             {
                 SilhouetteColorPreset selected = preset;
                 options.Add(new FloatMenuOption(("ArchotechEyeInvisibilityDetection_SilhouetteColor_" + preset).Translate(),

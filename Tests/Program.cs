@@ -52,6 +52,11 @@ internal static partial class Program
                 Path.Combine(Path.GetDirectoryName(typeof(Program).Assembly.Location), "ArchotechEye_InvisibilityDetection.dll");
             Console.WriteLine("Testing mod assembly: " + modPath);
             AssemblyLoadContext.Default.LoadFromAssemblyPath(modPath);
+            if (args.Length > 5 && args[5] == "--audit-invisibility")
+            {
+                AuditInvisibilityCallers();
+                return 0;
+            }
             Run();
             Console.WriteLine($"PASS: {assertions} assertions against installed RimWorld 1.7 assemblies.");
             return 0;
@@ -69,8 +74,15 @@ internal static partial class Program
         new ArchotechEyeInvisibilityDetectionMod(null);
         MethodBase[] expected =
         {
-            AccessTools.Method(typeof(Pawn), "Tick"),
-            AccessTools.Method(typeof(Pawn), "TickInterval", new[] { typeof(int) }),
+            AccessTools.DeclaredMethod(typeof(FloatMenuUtility), nameof(FloatMenuUtility.GetMeleeAttackAction)),
+            AccessTools.DeclaredMethod(typeof(FloatMenuUtility), nameof(FloatMenuUtility.GetRangedAttackAction)),
+            AccessTools.DeclaredMethod(typeof(Pawn_HealthTracker), nameof(Pawn_HealthTracker.RemoveHediff)),
+            AccessTools.DeclaredMethod(typeof(Toils_Combat), nameof(Toils_Combat.FollowAndMeleeAttack),
+                new[] { typeof(TargetIndex), typeof(TargetIndex), typeof(Action) }),
+            AccessTools.DeclaredMethod(typeof(JobDriver_AttackStatic), "MakeNewToils"),
+            AccessTools.DeclaredMethod(typeof(JobGiver_AIFightEnemy), "TryGiveJob"),
+            AccessTools.DeclaredMethod(typeof(JobGiver_ReactToCloseMeleeThreat), "TryGiveJob"),
+            AccessTools.DeclaredMethod(typeof(FoodUtility), nameof(FoodUtility.IsAcceptablePreyFor)),
             AccessTools.Method(typeof(Pawn), nameof(Pawn.ThreatDisabled)),
             AccessTools.Method(typeof(AttackTargetFinder), nameof(AttackTargetFinder.BestAttackTarget)),
             AccessTools.Method(typeof(Verb), nameof(Verb.CanHitTarget)),
@@ -88,6 +100,12 @@ internal static partial class Program
         {
             Check(method != null && Harmony.GetPatchInfo(method)?.Owners.Contains(ArchotechEyeInvisibilityDetectionMod.HarmonyId) == true,
                 "Harmony registered " + method?.DeclaringType?.Name + "." + method?.Name);
+        }
+        foreach (string name in new[] { "Tick", "TickInterval" })
+        {
+            MethodInfo method = AccessTools.DeclaredMethod(typeof(Pawn), name);
+            Check(Harmony.GetPatchInfo(method)?.Owners.Contains(ArchotechEyeInvisibilityDetectionMod.HarmonyId) != true,
+                "No global pawn-tick observer patch remains: " + name);
         }
         Check(Harmony.GetAllPatchedMethods().Count(method => Harmony.GetPatchInfo(method).Owners.Contains(ArchotechEyeInvisibilityDetectionMod.HarmonyId)) == expected.Length + (AlphaAnimalsCompatibility.Installed ? 1 : 0),
             "Only intended methods are patched");
@@ -149,6 +167,7 @@ internal static partial class Program
         TestRatkinAnomaly();
         TestDiagnostics();
         TestAlphaAnimalsStalking();
+        TestReviewRegressions();
     }
 
     private static IEnumerable<LocalTargetInfo> Candidates(Pawn observer)
@@ -279,9 +298,11 @@ internal static partial class Program
         Pawn pawn = pawnType == null ? BarePawn(id) : (Pawn)RuntimeHelpers.GetUninitializedObject(pawnType);
         pawn.thingIDNumber = id;
         pawn.def = new ThingDef { defName = "TestPawn", race = new RaceProperties() };
+        pawn.def.race.alwaysAwake = true;
         AccessTools.Field(typeof(RaceProperties), "fleshType").SetValue(pawn.def.race, new FleshTypeDef { defName = "TestFlesh" });
         pawn.health = (Pawn_HealthTracker)RuntimeHelpers.GetUninitializedObject(typeof(Pawn_HealthTracker));
         pawn.health.hediffSet = new HediffSet(pawn);
+        pawn.health.capacities = new PawnCapacitiesHandler(pawn);
         pawn.mindState = (Pawn_MindState)RuntimeHelpers.GetUninitializedObject(typeof(Pawn_MindState));
         pawn.mindState.mentalStateHandler = new MentalStateHandler(pawn);
         pawn.mindState.lastBecameInvisibleTick = 500;
@@ -301,7 +322,7 @@ internal static partial class Program
         }
 
         Assembly ratkin = AssemblyLoadContext.Default.LoadFromAssemblyPath(dllPath);
-        Map map = Current.Game.Maps[0];
+        Map map = CompatibilityMap();
         InvisibilityDetectionMapComponent component = map.GetComponent<InvisibilityDetectionMapComponent>();
         Pawn observer = HealthyPawn(20, new IntVec3(5, 0, 5));
         Pawn otherObserver = HealthyPawn(21, new IntVec3(6, 0, 5));

@@ -81,6 +81,15 @@ internal static class AlphaAnimalsCompatibility
         return false;
     }
 
+    internal static void NotifyHediffRemoved(Pawn pawn, Hediff hediff)
+    {
+        if (!Installed || pawn?.Map == null || hediff == null) return;
+        InvisibilityDetectionMapComponent cache = InvisibilityDetectionMapComponent.For(pawn.Map);
+        if (cache == null) return;
+        if (stalkingHediffType.IsInstanceOfType(hediff) && !HasStalkingHediff(pawn))
+            cache.ForgetAlphaStalking(pawn);
+    }
+
     internal static IEnumerable<CodeInstruction> GraphicTranspiler(IEnumerable<CodeInstruction> instructions)
     {
         List<CodeInstruction> codes = new List<CodeInstruction>(instructions);

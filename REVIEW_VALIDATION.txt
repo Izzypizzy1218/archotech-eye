@@ -1,0 +1,84 @@
+Beta.5 review verification and beta.6 fixes
+2026-12-01; installed game: RimWorld 1.7.5021 rev1365
+
+Verified and addressed:
+- White tint is identical to original colors for the usual white draw tint.
+  Removed the duplicate menu choice. Legacy White settings migrate to
+  Original without losing opacity. Cyan/gold are tints, not brightening
+  shaders; the UI now says so. No outline or new shader was added.
+- Observers must be alive, spawned, awake and not downed. The native Awake
+  API also accounts for inability to remain conscious. Sight capacity is
+  deliberately not required and never scales the fixed 36-tile radius.
+- Player-controlled mutants use the native controlled-mutant/subhuman
+  property, resolved once for the supported game version. No ghoul race
+  or invisibility DefName is inferred.
+- Native silhouette rendering requires the game's Invisible draw flag.
+  A stale detection cannot tint a draw that is no longer invisible.
+- Removing the actual Alpha stalking hediff invalidates its visual cache
+  on the health event. No hediff/type/LoS scan was added to rendering.
+  Existing native invisibility can remain independently active.
+- Targets already visible to the player keep their original appearance.
+- Removed the global Pawn.Tick and TickInterval observer patches. Explicit
+  combat/verb/target-search scopes remain, and right-click melee/ranged
+  action factories now have narrowly scoped observer context. Player
+  visibility clears the combat observer during its own predicate call.
+- Audited the installed assembly's direct native invisibility callers.
+  AI fight decisions, close-melee reactions, predator prey selection,
+  melee pursuit and static-attack maintenance have explicit actor scopes.
+  Combat toil callbacks are wrapped once at creation, with no per-tick
+  reflection. Rendering, pawn collision and entity-discovery callers stay
+  on the original predicate instead of inheriting an unrelated pawn tick.
+- Map lookups use a weak-key component registry instead of repeatedly
+  scanning map.components. It is cleared on map removal.
+- FinalizeInit builds the initial detection snapshot without alerts, so
+  a paused, loaded game need not wait for its first tick to show detections.
+- Existing cached observers are checked for state changes once per game
+  tick. Invalidating an old detection does not discover a new target or
+  perform distance/LoS work. Full discovery still refreshes every 60 ticks.
+- Revenant messages have a 1200-game-tick, per-target cooldown. This is not
+  a letter or a new notification type. Old unused sightstealer text removed.
+- Verb and context patch target lookup uses declared methods and filters
+  missing overloads, with warnings, rather than returning null targets.
+- Explicit PatchAll(Assembly) avoids Harmony's deprecated inferred assembly.
+- Diagnostics show awake-state eligibility and rendering patch owners.
+- Deterministic PathMap removes local user paths from both DLLs and PDBs.
+  Runtime packages omit Source and Tests; developer snapshots retain them.
+
+Claims not accepted as established bugs:
+- This installed game's IsHiddenFromPlayer does NOT call
+  IsPsychologicallyInvisible. It directly checks native invisibility comps.
+  The review's claimed native nested-call leak is not present here. Broad
+  Pawn.Tick context was still unnecessary and has been removed defensively.
+- This game's native right-click action factories do not directly check
+  psychological invisibility in the way described by the review. The new
+  scope tests cover observer isolation and exception restoration, not an
+  asserted reproduction of an in-game menu failure.
+- GenUI.TargetsAt explicitly permits candidates when source.Caster is null;
+  a null source alone does not establish the review's claimed filtering bug.
+- A 60-tick distance/LoS discovery latency is an explicit original design
+  requirement, not a newly discovered defect. It remains documented; movement
+  through a boundary or behind a new wall can take until the next refresh.
+- Scope tests probe the real method boundaries with a test-only prefix;
+  they do not simulate the complete UI, job execution or pathfinder.
+
+Preserved product decisions:
+- Fixed 36-tile radius; native invisibility predicates; cached LoS only.
+- No observer-to-observer targeting sharing, discovery events, metalhorror
+  detection, new equipment, arm/leg abilities or automatic Steam publishing.
+- Anomaly remains required. Optional Alpha Animals remains optional.
+- HediffDef.Named("ArchotechEye") retained as explicitly requested.
+- No radius slider, preview, thumbnail or new compatibility adapter added.
+
+Validation boundaries:
+- Final matrix: each mod DLL passed 292 assertions with Alpha Animals
+  and 248 without it, under RimWorld 1.7.5021 rev1365.
+- Run the full tests with both 1.6/1.7 mod DLLs and with/without Alpha Animals.
+  Both versions of the real Alpha Animals DLL are exercised when available.
+- All runtime tests use the installed 1.7 engine. This does NOT establish
+  real 1.6 runtime compatibility, shader appearance or full gameplay behavior.
+- Settings persistence tests use temporary files, not the user's config.
+- A previous 1.6 restore emitted NU1900 because the restricted environment
+  could not query NuGet vulnerability advisories. Offline validation may use
+  -p:NuGetAudit=false; no package security audit is claimed.
+- The initial repair run did not commit, push, upload or replace installed
+  files. Publication is a separate step requiring explicit authorization.

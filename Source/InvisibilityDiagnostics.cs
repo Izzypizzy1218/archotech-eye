@@ -56,6 +56,7 @@ internal sealed class ObserverDiagnostic
     public string Identity;
     public DiagnosticBool HasEye;
     public DiagnosticBool AliveAndSpawned;
+    public DiagnosticBool ActiveWatcher;
     public DiagnosticBool PlayerControlled;
     public DiagnosticBool Cached;
     public DiagnosticBool LineOfSight = new DiagnosticBool();
@@ -167,6 +168,9 @@ internal static class InvisibilityDiagnostics
 
         CapturePatchOwners(report, nameof(InvisibilityUtility.IsPsychologicallyInvisible));
         CapturePatchOwners(report, nameof(InvisibilityUtility.IsHiddenFromPlayer));
+        CapturePatchOwners(report, AccessTools.DeclaredMethod(typeof(PawnRenderer), "GetDrawParms"));
+        if (AlphaAnimalsCompatibility.GraphicForMethod != null)
+            CapturePatchOwners(report, AlphaAnimalsCompatibility.GraphicForMethod);
         return report;
     }
 
@@ -192,8 +196,9 @@ internal static class InvisibilityDiagnostics
             HasEye = DiagnosticBool.Read(() => ArchotechEyeVisibilityUtility.HasArchotechEye(observer)),
             AliveAndSpawned = observer?.health == null ? new DiagnosticBool() :
                 DiagnosticBool.Read(() => observer.Spawned && !observer.Dead),
+            ActiveWatcher = DiagnosticBool.Read(() => ArchotechEyeVisibilityUtility.IsActiveWatcher(observer)),
             PlayerControlled = observer == null ? new DiagnosticBool() :
-                DiagnosticBool.Read(() => observer.IsColonistPlayerControlled),
+                DiagnosticBool.Read(() => ArchotechEyeVisibilityUtility.CanRevealForPlayer(observer)),
             Cached = DiagnosticBool.Read(() => ArchotechEyeVisibilityUtility.IsDetectedBy(observer, target))
         };
         if (observer?.Spawned != true || target?.Spawned != true || observer == target ||
@@ -249,8 +254,14 @@ internal static class InvisibilityDiagnostics
     private static void CapturePatchOwners(InvisibilityDiagnosticReport report, string methodName)
     {
         MethodInfo method = AccessTools.Method(typeof(InvisibilityUtility), methodName, new[] { typeof(Pawn) });
+        CapturePatchOwners(report, method);
+    }
+
+    private static void CapturePatchOwners(InvisibilityDiagnosticReport report, MethodInfo method)
+    {
         Patches patches = method == null ? null : Harmony.GetPatchInfo(method);
-        report.PatchOwners.Add(methodName + ": " + (patches == null ? "-" : string.Join(", ", patches.Owners)));
+        report.PatchOwners.Add((method == null ? "Unavailable" : method.DeclaringType.Name + "." + method.Name) +
+            ": " + (patches == null ? "-" : string.Join(", ", patches.Owners)));
     }
 
     private static string DescribeType(Type type)
@@ -333,6 +344,7 @@ internal static class InvisibilityDiagnostics
             text.AppendLine(observer.Identity);
             Field(text, "HasEye", FormatBool(observer.HasEye));
             Field(text, "AliveAndSpawned", FormatBool(observer.AliveAndSpawned));
+            Field(text, "ActiveWatcher", FormatBool(observer.ActiveWatcher));
             Field(text, "PlayerControlled", FormatBool(observer.PlayerControlled));
             Field(text, "Distance", observer.Distance?.ToString("F1", CultureInfo.InvariantCulture) ?? "-");
             Field(text, "LineOfSight", FormatBool(observer.LineOfSight));

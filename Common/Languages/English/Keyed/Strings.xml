@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <LanguageData>
   <ArchotechEyeInvisibilityDetection_RevenantRevealed>An archotech eye has detected a hidden revenant.</ArchotechEyeInvisibilityDetection_RevenantRevealed>
-  <ArchotechEyeInvisibilityDetection_SightstealerRevealed>A sightstealer has been revealed by an archotech eye.</ArchotechEyeInvisibilityDetection_SightstealerRevealed>
   <ArchotechEyeInvisibilityDetection_Diagnostics_Title>Archotech Eye: Invisibility Diagnostics</ArchotechEyeInvisibilityDetection_Diagnostics_Title>
   <ArchotechEyeInvisibilityDetection_Diagnostics_ReadOnly>Developer-only, on-demand report. No invisibility, discovery events, targeting rules, or detection caches are changed.</ArchotechEyeInvisibilityDetection_Diagnostics_ReadOnly>
   <ArchotechEyeInvisibilityDetection_Diagnostics_Target>Pawn ID | DefName | class [assembly] | mod [package ID]</ArchotechEyeInvisibilityDetection_Diagnostics_Target>
@@ -26,7 +25,7 @@
   <ArchotechEyeInvisibilityDetection_Diagnostics_PawnComps>Pawn ThingComp types (metadata only; custom properties are not executed)</ArchotechEyeInvisibilityDetection_Diagnostics_PawnComps>
   <ArchotechEyeInvisibilityDetection_Diagnostics_Observers>Archotech-eye observers on this map</ArchotechEyeInvisibilityDetection_Diagnostics_Observers>
   <ArchotechEyeInvisibilityDetection_Diagnostics_HasEye>Has archotech eye</ArchotechEyeInvisibilityDetection_Diagnostics_HasEye>
-  <ArchotechEyeInvisibilityDetection_Diagnostics_PlayerControlled>Player-controlled colonist (contributes to player silhouettes)</ArchotechEyeInvisibilityDetection_Diagnostics_PlayerControlled>
+  <ArchotechEyeInvisibilityDetection_Diagnostics_PlayerControlled>Player-controlled colonist or mutant (contributes to player silhouettes)</ArchotechEyeInvisibilityDetection_Diagnostics_PlayerControlled>
   <ArchotechEyeInvisibilityDetection_Diagnostics_Distance>Current distance in tiles</ArchotechEyeInvisibilityDetection_Diagnostics_Distance>
   <ArchotechEyeInvisibilityDetection_Diagnostics_LineOfSight>Current line of sight</ArchotechEyeInvisibilityDetection_Diagnostics_LineOfSight>
   <ArchotechEyeInvisibilityDetection_Diagnostics_Cached>Cached detection by this observer</ArchotechEyeInvisibilityDetection_Diagnostics_Cached>
@@ -39,6 +38,7 @@
   <ArchotechEyeInvisibilityDetection_Diagnostics_WriteLog>Write Report to Log</ArchotechEyeInvisibilityDetection_Diagnostics_WriteLog>
   <ArchotechEyeInvisibilityDetection_Diagnostics_ShowHiddenPawns>Developer setting: Show Hidden Pawns</ArchotechEyeInvisibilityDetection_Diagnostics_ShowHiddenPawns>
   <ArchotechEyeInvisibilityDetection_Diagnostics_AliveAndSpawned>Living and spawned</ArchotechEyeInvisibilityDetection_Diagnostics_AliveAndSpawned>
+  <ArchotechEyeInvisibilityDetection_Diagnostics_ActiveWatcher>Awake and not downed (eligible observer state)</ArchotechEyeInvisibilityDetection_Diagnostics_ActiveWatcher>
   <ArchotechEyeInvisibilityDetection_SettingsTitle>Archotech Eye - Invisibility Detection</ArchotechEyeInvisibilityDetection_SettingsTitle>
   <ArchotechEyeInvisibilityDetection_SilhouetteHeading>Silhouette readability</ArchotechEyeInvisibilityDetection_SilhouetteHeading>
   <ArchotechEyeInvisibilityDetection_SilhouetteOpacity>Silhouette opacity: {0}%</ArchotechEyeInvisibilityDetection_SilhouetteOpacity>
@@ -47,10 +47,9 @@
   <ArchotechEyeInvisibilityDetection_SilhouetteColor_Original>Original colors</ArchotechEyeInvisibilityDetection_SilhouetteColor_Original>
   <ArchotechEyeInvisibilityDetection_SilhouetteColor_Cyan>Cyan</ArchotechEyeInvisibilityDetection_SilhouetteColor_Cyan>
   <ArchotechEyeInvisibilityDetection_SilhouetteColor_Gold>Gold</ArchotechEyeInvisibilityDetection_SilhouetteColor_Gold>
-  <ArchotechEyeInvisibilityDetection_SilhouetteColor_White>Bright white</ArchotechEyeInvisibilityDetection_SilhouetteColor_White>
   <ArchotechEyeInvisibilityDetection_SilhouetteReadable>Improve visibility (60% opacity, cyan)</ArchotechEyeInvisibilityDetection_SilhouetteReadable>
   <ArchotechEyeInvisibilityDetection_SilhouetteReset>Restore appearance defaults (30% opacity, original colors)</ArchotechEyeInvisibilityDetection_SilhouetteReset>
-  <ArchotechEyeInvisibilityDetection_SilhouetteNote>Applies on the next draw to currently detected world silhouettes only. Portraits, range, line of sight and targeting are unchanged. Highlight appearance varies with the original textures.</ArchotechEyeInvisibilityDetection_SilhouetteNote>
+  <ArchotechEyeInvisibilityDetection_SilhouetteNote>Applies on the next draw to detected world silhouettes only. Portraits and targeting are unchanged. Colors tint the original textures; they do not brighten dark textures. Increase opacity for a stronger silhouette.</ArchotechEyeInvisibilityDetection_SilhouetteNote>
   <ArchotechEyeInvisibilityDetection_DetectAlphaStalking>Detect Alpha Animals stalking camouflage</ArchotechEyeInvisibilityDetection_DetectAlphaStalking>
   <ArchotechEyeInvisibilityDetection_DetectAlphaStalkingTip>Optional support for Alpha Animals' stalking-state hediff and graphics. Enabled by default when a supported Alpha Animals version is loaded. Does not remove camouflage, share targeting information or change the animal's normal targeting rules.</ArchotechEyeInvisibilityDetection_DetectAlphaStalkingTip>
   <ArchotechEyeInvisibilityDetection_AlphaUnavailable>Alpha Animals stalking integration is unavailable: the mod is not loaded or its graphics API is unsupported.</ArchotechEyeInvisibilityDetection_AlphaUnavailable>

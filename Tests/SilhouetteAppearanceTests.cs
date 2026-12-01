@@ -44,7 +44,7 @@ internal static partial class Program
         string path = Path.Combine(Path.GetTempPath(), "archotech-eye-appearance-" + Guid.NewGuid().ToString("N") + ".xml");
         try
         {
-            foreach (SilhouetteColorPreset preset in Enum.GetValues(typeof(SilhouetteColorPreset)))
+            foreach (SilhouetteColorPreset preset in ArchotechEyeDetectionSettings.AvailableColors)
             {
                 settings.SilhouetteColor = preset;
                 settings.SilhouetteOpacity = 0.15f + (int)preset * 0.2f;
@@ -107,7 +107,7 @@ internal static partial class Program
         try
         {
             settings.SilhouetteOpacity = 0.65f;
-            foreach (SilhouetteColorPreset preset in Enum.GetValues(typeof(SilhouetteColorPreset)))
+            foreach (SilhouetteColorPreset preset in ArchotechEyeDetectionSettings.AvailableColors)
             {
                 settings.SilhouetteColor = preset;
                 PawnDrawParms parms = new PawnDrawParms { tint = incoming, flags = PawnRenderFlags.Invisible };
@@ -119,8 +119,6 @@ internal static partial class Program
                     Check(Near(parms.tint.r, 0.3125f) && Near(parms.tint.g, 0.85f) && Near(parms.tint.b, 0.9f), "Cyan highlight blends with incoming tint");
                 if (preset == SilhouetteColorPreset.Gold)
                     Check(Near(parms.tint.r, 0.8f) && Near(parms.tint.g, 0.7f) && Near(parms.tint.b, 0.375f), "Gold highlight blends with incoming tint");
-                if (preset == SilhouetteColorPreset.White)
-                    Check(Near(parms.tint.r, 0.8f) && Near(parms.tint.g, 0.85f) && Near(parms.tint.b, 0.9f), "White highlight brightens the incoming tint");
                 foreach (PawnRenderFlags flag in new[] { PawnRenderFlags.Portrait, PawnRenderFlags.Cache })
                 {
                     parms = new PawnDrawParms { tint = incoming, flags = flag };
@@ -180,7 +178,7 @@ internal static partial class Program
             HashSet<string> keys = new HashSet<string>();
             foreach (XElement element in xml.Elements())
                 if (!keys.Add(element.Name.LocalName)) throw new InvalidOperationException("Duplicate translation: " + element.Name);
-            foreach (SilhouetteColorPreset preset in Enum.GetValues(typeof(SilhouetteColorPreset)))
+            foreach (SilhouetteColorPreset preset in ArchotechEyeDetectionSettings.AvailableColors)
                 Check(!string.IsNullOrWhiteSpace(xml.Element("ArchotechEyeInvisibilityDetection_SilhouetteColor_" + preset)?.Value),
                     "Palette has a translated label: " + language + ", " + preset);
             foreach (string key in new[] { "Heading", "Opacity", "OpacityTip", "Color", "Readable", "Reset", "Note" })

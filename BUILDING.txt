@@ -1,5 +1,25 @@
 Building the RimWorld 1.6 / 1.7 update
 
+Beta.6 review repairs (2026-12-01):
+  - See REVIEW_VALIDATION.txt for verified findings, non-reproduced claims,
+    preserved design choices and runtime/visual testing boundaries.
+  - Builds can use -p:NuGetAudit=false in an offline environment. This skips
+    vulnerability-advisory retrieval; it is not a package security audit.
+  - DLL/PDB sources map to /_/ArchotechEye rather than a personal path.
+    Runtime ZIPs contain no Source/Tests. The developer ZIP retains source.
+  - The White menu option is removed; stored White values become Original.
+  - Observers must be awake/not downed. Controlled mutants also contribute.
+    Sight capacity never changes or disables the fixed 36-tile radius.
+  - Full discovery/LoS remains every 60 ticks. Invalid observer states can
+    prune old cache entries in between without any new discovery/LoS work.
+  - Ordinary pawn ticks are not patched. Specific combat decisions and
+    attack toils receive scoped actor context instead.
+  - The test harness accepts --audit-invisibility as the sixth positional
+    argument to list direct native predicate call sites without patching.
+  - Actual 1.6 and graphical gameplay are not covered by the 1.7 harness.
+  - Final beta.6 matrix: 292 assertions with Alpha Animals, 248 without,
+    for each mod DLL under RimWorld 1.7.5021 rev1365.
+
 Install a .NET 10 SDK, RimWorld 1.7 and the Harmony workshop mod.
 From this directory:
 
